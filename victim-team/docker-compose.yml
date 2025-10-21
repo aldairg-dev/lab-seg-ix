@@ -1,0 +1,50 @@
+services:
+  metasploitable:
+    build: ./metasploitable
+    container_name: metasploitable
+    restart: unless-stopped
+    privileged: true
+    networks:
+      - lab-net-internal
+    ports:
+      - "2222:22"
+      - "8080:80"
+      - "2121:21"
+      - "2323:23"
+      - "3306:3306"
+      - "5432:5432"
+      - "139:139"
+      - "445:445"
+      - "111:111"
+      - "2049:2049"
+      - "6667:6667"
+      - "8009:8009"
+      - "8180:8080"
+      - "25:25"
+      - "110:110"
+      - "143:143"
+    environment:
+      - MYSQL_ALLOW_EMPTY_PASSWORD=yes
+      - DEBIAN_FRONTEND=noninteractive
+    volumes:
+      - metasploitable-data:/opt/metasploitable-data
+      - ./workspace:/workspace:rw
+    healthcheck:
+      test:
+        [
+          "CMD",
+          "bash",
+          "-c",
+          "ps aux | grep -v grep | grep -E '(sshd|apache2|mysqld)' > /dev/null",
+        ]
+      interval: 45s
+      timeout: 10s
+      retries: 3
+      start_period: 90s
+
+volumes:
+  metasploitable-data:
+
+networks:
+  lab-net-internal:
+    external: true

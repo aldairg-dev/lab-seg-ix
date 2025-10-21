@@ -1,0 +1,35 @@
+services:
+  kali:
+    image: kalilinux/kali-rolling
+    container_name: kali
+    tty: true
+    stdin_open: true
+    command: /bin/bash /workspace/kali-init.sh
+    networks:
+      - lab-net-internal # red interna para comunicarse con la víctima
+      - lab-net-internet # red con salida a Internet (solo para el atacante)
+    restart: "unless-stopped"
+    volumes:
+      - kali-home:/root
+      - msf-db:/var/lib/postgresql
+      - msf-config:/root/.msf4
+      - ../workspace:/workspace:rw # comparte workspace con el host (adhere a victim-team workspace)
+      - ./kali-init.sh:/workspace/kali-init.sh:ro # script de inicialización
+      - ./pentesting-commands.sh:/workspace/pentesting-commands.sh:ro # comandos útiles
+      - ./verify-lab.sh:/workspace/verify-lab.sh:ro # script de verificación
+    cap_add:
+      - NET_RAW # Permite uso de raw sockets para nmap
+      - NET_ADMIN # Permite configuración avanzada de red
+      - SYS_ADMIN # Permite operaciones administrativas del sistema
+    privileged: false # Mantener seguridad pero con capacidades específicas
+
+volumes:
+  kali-home:
+  msf-db:
+  msf-config:
+
+networks:
+  lab-net-internal:
+    external: true
+  lab-net-internet:
+    external: true
