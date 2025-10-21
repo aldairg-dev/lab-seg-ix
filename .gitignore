@@ -1,0 +1,40 @@
+# Docker
+*.log
+docker-compose.override.yml
+
+# Workspace directories (archivos temporales y datos de trabajo)
+attacking-team/workspace/*
+!attacking-team/workspace/.gitkeep
+attacking-team/msf-backups/*
+!attacking-team/msf-backups/.gitkeep
+victim-team/workspace/*
+!victim-team/workspace/.gitkeep
+
+# Metasploit
+.msf4/
+*.rc
+
+# Sistema operativo
+.DS_Store
+Thumbs.db
+*~
+.*.swp
+.*.swo
+
+# IDE
+.vscode/
+.idea/
+*.iml
+
+# Logs y temporales
+*.log
+*.tmp
+*.bak
+*.cache
+
+# Credenciales y secretos
+*.key
+*.pem
+*.crt
+secrets/
+.env.local
